@@ -26,7 +26,7 @@ Pod::Spec.new do |s|
   # Podfile must list that repo and https://cdn.cocoapods.org/ as `source`s. If
   # `pod install` can't find it, run `pod repo update`. A `:path` pod in the host
   # Podfile overrides this.
-  s.dependency 'AppsOnAir-AppPush', '1.0.9-beta'
+  s.dependency 'AppsOnAir-AppPush', '1.0.10-beta'
 
   # React dependencies (RN >= 0.71); the else-branch is the pre-0.71 fallback.
   if respond_to?(:install_modules_dependencies, true)

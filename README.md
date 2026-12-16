@@ -33,7 +33,24 @@ changes.
 
 ```sh
 npm install appsonair-react-native-apppush@1.0.8-beta
-cd ios && pod install
+```
+
+Add **both** `source` lines to the top of `ios/Podfile`. New versions of the native
+AppsOnAir SDK are published to the
+[AppsOnAir specs repo](https://github.com/apps-on-air/cocoapods-specs), because
+CocoaPods Trunk became read-only on 2 December 2026. Keep the second line: once a
+Podfile declares any `source`, CocoaPods stops adding Trunk on its own, and your other
+pods need it.
+
+```ruby
+source 'https://github.com/apps-on-air/cocoapods-specs.git'
+source 'https://cdn.cocoapods.org/'
+```
+
+Then install the pods:
+
+```sh
+cd ios && pod install --repo-update
 ```
 
 Autolinking handles the rest — nothing to add to `AppDelegate` or
@@ -410,8 +427,10 @@ CocoaPods can't read yet. In Xcode, right-click the extension's folder →
 your `Podfile.lock` is pinning it. Run
 `pod update AppsOnAir-AppPush AppsOnAir-AppPush-ServiceExt`.
 
-**`pod install` fails with `Unable to find a specification for
-AppsOnAir-AppPush-ServiceExt`** — your local spec index is out of date. Run
+**`pod install` fails with `could not find compatible versions for pod
+"AppsOnAir-AppPush"` or `Unable to find a specification for AppsOnAir-...`** —
+`ios/Podfile` is missing the two `source` lines from [Installation](#installation),
+or your local spec index is out of date. Add the lines, then run
 `pod install --repo-update`.
 
 **iOS archive fails with `Multiple commands produce …/AppsOnAir_AppPush.framework`** —

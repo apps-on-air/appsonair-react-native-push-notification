@@ -160,11 +160,12 @@ jobs:
       - name: 📦 install
         run: npm ci
 
-      # Podfile.lock is not tracked, so this resolves against the trunk exactly
-      # as a host app's first install does -- which is what makes the version
+      # Podfile.lock is not tracked, so this resolves against the same sources a
+      # host app's first install does -- the AppsOnAir specs repo and the trunk,
+      # both listed in the example Podfile -- which is what makes the version
       # pins in the podspec (AppsOnAir-AppPush, and the AppsOnAir-Core floor)
-      # part of what CI actually checks. --repo-update guards against a stale
-      # CDN shard for a recently published version.
+      # part of what CI actually checks. --repo-update pulls the specs repo and
+      # guards against a stale CDN shard for a recently published version.
       #
       # iOS selects the architecture at pod install time through this env var;
       # there is no gradle.properties equivalent to flip.

@@ -5,6 +5,11 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
+# New AppsOnAir pod versions are published to our own specs repo (CocoaPods Trunk
+# is read-only since 2 Dec 2026). Keep both lines: the second one is Trunk itself.
+source 'https://github.com/apps-on-air/cocoapods-specs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
@@ -68,6 +73,6 @@ target 'AppsonairNotificationServiceExtension' do
   if ENV['APPSONAIR_LOCAL_SDK'] == '1'
     pod 'AppsOnAir-AppPush-ServiceExt', :path => '../../../appsonair-ios-push-notification'
   else
-    pod 'AppsOnAir-AppPush-ServiceExt', '1.0.9-beta'
+    pod 'AppsOnAir-AppPush-ServiceExt', '1.0.10-beta'
   end
 end

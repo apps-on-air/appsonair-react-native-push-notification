@@ -21,9 +21,12 @@ Pod::Spec.new do |s|
   # Fixes the generated header name (AppsonairReactNativeApppush-Swift.h) imported by the .mm.
   s.module_name  = "AppsonairReactNativeApppush"
 
-  # Native Push SDK, pinned to an exact version. If `pod install` can't find it,
-  # run `pod repo update`. A `:path` pod in the host Podfile overrides this.
-  s.dependency 'AppsOnAir-AppPush', '1.0.9-beta'
+  # Native Push SDK, pinned to an exact version. New versions are published to
+  # https://github.com/apps-on-air/cocoapods-specs (Trunk is read-only), so the host
+  # Podfile must list that repo and https://cdn.cocoapods.org/ as `source`s. If
+  # `pod install` can't find it, run `pod repo update`. A `:path` pod in the host
+  # Podfile overrides this.
+  s.dependency 'AppsOnAir-AppPush', '1.0.10-beta'
 
   # React dependencies (RN >= 0.71); the else-branch is the pre-0.71 fallback.
   if respond_to?(:install_modules_dependencies, true)

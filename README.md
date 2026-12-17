@@ -4,11 +4,6 @@ AppsOnAir push notifications for React Native — iOS (APNs) and Android (FCM),
 one JavaScript API. Works on both the New and the Old Architecture with no code
 changes.
 
-> [!WARNING]
-> **Beta** `1.0.8-beta` is intended for evaluation and
-> internal test builds. The API may change between releases, so pin the exact
-> version and re-test on every upgrade.
-
 ## Contents
 
 - [Requirements](#requirements)
